@@ -195,6 +195,20 @@ The above setup instructions are good for first time setup and for full applicat
 
 Use the interactive OpenAPI documentation at <http://localhost:8000/docs> for the exact request and response schemas.
 
+### SMS commands
+
+`POST /sms/inbound` first passes each message through a deterministic command router (`backend/app/services/sms/command_router.py`) that needs no LLM. Input is normalized (case, whitespace, trailing punctuation). Anything that is not a command goes to the Help Agent.
+
+| Command | Behavior |
+| --- | --- |
+| `HELP` | List available commands |
+| `SHELTER <zip>` | Shelter lookup for a 5-digit ZIP (lookup itself: issue #21; placeholder until then) |
+| `FIRE <zip>` | Fire-status lookup for a 5-digit ZIP (lookup itself: issue #22; placeholder until then) |
+| `STOP` (also `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`) | Opt out; informational replies are suppressed |
+| `START` (also `UNSTOP`, `SUBSCRIBE`) | Opt back in |
+
+Malformed commands (`SHELTER`, `FIRE 9100`) get guidance, valid ZIPs without data get a clear "no data" reply, and unknown single words get a short help message. `HELP`, `STOP` and `START` only count as commands when they are the whole message, and multi-word text such as "fire at my door" always goes to the Help Agent, so emergencies are never swallowed. Opt-out state is in-memory for now (full consent handling: issue #23).
+
 ## Repository structure
 
 ```text

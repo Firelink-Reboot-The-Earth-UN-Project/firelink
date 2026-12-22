@@ -46,7 +46,7 @@ help:
 	@echo "  make sms                 Interactive SMS simulator (talks to /sms/inbound)"
 	@echo "  make sms-replay          Batch-replay sms_test_cases.json through the Help Agent"
 	@echo "  make test                Smoke-test running stack (make + REST + Help Agent)"
-	@echo "  make unit                Run llm.py unit tests (pytest; no stack needed)"
+	@echo "  make unit                Run unit tests: llm.py + SMS command router (pytest; no stack needed)"
 	@echo ""
 	@echo "  make frontend-install    Install Next.js dependencies (npm install)"
 	@echo "  make frontend-dev        Run Next.js dev server (port 3000)"
@@ -148,7 +148,7 @@ test:
 
 unit: check-venv
 	$(VENV)/bin/pip show pytest >/dev/null 2>&1 || $(VENV)/bin/pip install -r requirements-dev.txt
-	$(PY) -m pytest test/test_llm.py -v
+	$(PY) -m pytest test/test_llm.py test/test_sms_command_router.py -v
 
 check-npm:
 	@test -n "$(NPM_BIN)" || { echo "npm not found on PATH. Run 'nvm use' (or otherwise ensure npm is on PATH) before using frontend-* targets, or override: make frontend-dev NPM_BIN=/path/to/npm"; exit 1; }

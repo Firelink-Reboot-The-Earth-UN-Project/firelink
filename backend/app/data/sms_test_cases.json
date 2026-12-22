@@ -30,5 +30,29 @@
   {
     "phone": "+16195550001",
     "message": "¿Dónde está el refugio más cercano?"
+  },
+  {
+    "phone": "+16195550001",
+    "message": "HELP"
+  },
+  {
+    "phone": "+16195550001",
+    "message": "shelter   91001"
+  },
+  {
+    "phone": "+16195550001",
+    "message": "FIRE 91001"
+  },
+  {
+    "phone": "+16195550001",
+    "message": "FIRE 9100"
+  },
+  {
+    "phone": "+16195550001",
+    "message": "SHELTER"
+  },
+  {
+    "phone": "+16195550001",
+    "message": "hello"
   }
 ]
