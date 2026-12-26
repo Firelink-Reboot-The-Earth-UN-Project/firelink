@@ -202,12 +202,14 @@ Use the interactive OpenAPI documentation at <http://localhost:8000/docs> for th
 | Command | Behavior |
 | --- | --- |
 | `HELP` | List available commands |
-| `SHELTER <zip>` | Shelter lookup for a 5-digit ZIP (lookup itself: issue #21; placeholder until then) |
+| `SHELTER <zip>` | Stored shelter records serving a 5-digit ZIP: name, address, open/closed, capacity, verification time. Stale and unverified records are labelled, unknown capacity/status is shown as unknown, simulated data is labelled, and every reply says to confirm before travel. No result gives a safe alternative (211 / 911). |
 | `FIRE <zip>` | Fire-status lookup for a 5-digit ZIP (lookup itself: issue #22; placeholder until then) |
 | `STOP` (also `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`) | Opt out; informational replies are suppressed |
 | `START` (also `UNSTOP`, `SUBSCRIBE`) | Opt back in |
 
 Malformed commands (`SHELTER`, `FIRE 9100`) get guidance, valid ZIPs without data get a clear "no data" reply, and unknown single words get a short help message. `HELP`, `STOP` and `START` only count as commands when they are the whole message, and multi-word text such as "fire at my door" always goes to the Help Agent, so emergencies are never swallowed. Opt-out state is in-memory for now (full consent handling: issue #23).
+
+**Shelter data** (`backend/app/data/shelters.json`): each record has `serves_zips` (ZIPs it serves, not just the address ZIP), `verified_at` (ISO 8601), `source`, `simulated`, plus `name`, `address`, `open` and `capacity` (`null` = unknown). Missing fields are reported as unknown, never inferred. Records older than `SHELTER_STALE_AFTER_HOURS` (default 6) are marked STALE. The demo data is replayed from January 2025, so it is STALE against the wall clock; set `FIRELINK_AS_OF=2025-01-08T19:00:00Z` to pin "now" for demos.
 
 ## Repository structure
 

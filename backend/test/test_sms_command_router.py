@@ -80,11 +80,17 @@ def test_zip_commands_dispatch_to_handler(cmd, fmt, store):
     assert calls == [("s" if cmd == "SHELTER" else "f", "91001")]
 
 
-@pytest.mark.parametrize("cmd", ["SHELTER", "FIRE"])
-def test_default_handlers_are_honest_placeholders(cmd, store):
-    res = r(f"{cmd} 91001", store)
+def test_fire_default_handler_is_honest_placeholder(store):
+    res = r("FIRE 91001", store)
     assert "not available yet" in res.reply
     assert "911" in res.reply
+
+
+def test_shelter_default_handler_is_real_lookup(store):
+    res = r("SHELTER 91001", store)
+    assert res.error is None
+    assert "not available yet" not in res.reply
+    assert "Confirm before travel" in res.reply
 
 
 @pytest.mark.parametrize("cmd", ["SHELTER", "FIRE"])
@@ -110,13 +116,21 @@ def test_too_many_args_is_malformed(store):
     assert res.error == "malformed"
 
 
-def test_unsupported_but_wellformed_zip(store):
+def test_fire_unsupported_but_wellformed_zip(store):
     called = []
-    h = Handlers(shelter=lambda z: called.append(z) or "x")
-    res = r("SHELTER 10001", store, h)
+    h = Handlers(fire=lambda z: called.append(z) or "x")
+    res = r("FIRE 10001", store, h)
     assert res.error == "unsupported_zip"
     assert "10001" in res.reply and "911" in res.reply
     assert called == []
+
+
+def test_shelter_reaches_handler_for_zip_without_community_data(store):
+    called = []
+    h = Handlers(shelter=lambda z: called.append(z) or "S-OK")
+    res = r("SHELTER 10001", store, h)
+    assert res.error is None and res.reply == "S-OK"
+    assert called == ["10001"]
 
 
 # ── unknown / free text ─────────────────────────────────────────────────

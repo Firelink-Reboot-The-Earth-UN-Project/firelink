@@ -106,8 +106,10 @@ def serialize_shelters(shelters: list[dict]) -> str:
             flags.append("ADA-accessible")
         flags_str = ", ".join(flags) if flags else "no extra amenities"
         status = "OPEN" if s.get("open") else "CLOSED"
+        capacity = s.get("capacity")
+        capacity_str = capacity if capacity is not None else "unknown"
         lines.append(
-            f"- [{status}] {s['name']} — {s['address']} (capacity {s.get('capacity', '?')}; {flags_str})"
+            f"- [{status}] {s['name']} — {s['address']} (capacity {capacity_str}; {flags_str})"
         )
     return "\n".join(lines)
 
