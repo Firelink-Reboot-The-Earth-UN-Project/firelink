@@ -22,6 +22,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Callable
 
+from app.services.shelter_service import shelter_lookup
 from app.services.sms.optout import OptOutStore, default_optout_store
 
 COMMUNITIES_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "communities"
@@ -75,9 +76,10 @@ def _placeholder(name: str) -> ZipHandler:
 
 @dataclass
 class Handlers:
-    """Pluggable lookups. Issues #21 (shelter) and #22 (fire) replace the defaults."""
+    """Pluggable lookups. SHELTER is backed by shelter_service (#21); FIRE is
+    still a placeholder until #22."""
 
-    shelter: ZipHandler = _placeholder("SHELTER")
+    shelter: ZipHandler = shelter_lookup
     fire: ZipHandler = _placeholder("FIRE")
 
 
@@ -166,8 +168,10 @@ def route(
                 command,
                 "invalid_zip",
             )
+        # SHELTER answers no-result itself (shelters serve areas, so a ZIP without
+        # community data can still have shelters). FIRE keeps the gate until #22.
         known = supported_zips() if zips is None else zips
-        if zip_code not in known:
+        if command is not Command.SHELTER and zip_code not in known:
             return RouteResult(
                 f"No FireLink data for ZIP {zip_code} yet. Check local authorities. {SAFETY_SUFFIX}",
                 command,

@@ -8,7 +8,15 @@
     "capacity": 1500,
     "has_pet_area": true,
     "accessible": true,
-    "open": true
+    "open": true,
+    "serves_zips": [
+      "91001",
+      "91101",
+      "91103"
+    ],
+    "verified_at": "2025-01-08T18:00:00Z",
+    "source": "FireLink demo data (replayed Eaton Fire scenario)",
+    "simulated": true
   },
   {
     "id": "shelter-glendale-pacific",
@@ -19,7 +27,14 @@
     "capacity": 600,
     "has_pet_area": false,
     "accessible": true,
-    "open": true
+    "open": true,
+    "serves_zips": [
+      "91204",
+      "91205"
+    ],
+    "verified_at": "2025-01-08T17:30:00Z",
+    "source": "FireLink demo data (replayed Eaton Fire scenario)",
+    "simulated": true
   },
   {
     "id": "shelter-burbank-ymca",
@@ -27,10 +42,17 @@
     "address": "321 E Magnolia Blvd, Burbank, CA 91502",
     "latitude": 34.1816,
     "longitude": -118.3072,
-    "capacity": 400,
+    "capacity": null,
     "has_pet_area": true,
     "accessible": true,
-    "open": true
+    "open": true,
+    "serves_zips": [
+      "91502",
+      "91501"
+    ],
+    "verified_at": "2025-01-08T16:45:00Z",
+    "source": "FireLink demo data (replayed Eaton Fire scenario)",
+    "simulated": true
   },
   {
     "id": "shelter-eagle-rock-rec",
@@ -41,7 +63,14 @@
     "capacity": 350,
     "has_pet_area": false,
     "accessible": true,
-    "open": true
+    "open": true,
+    "serves_zips": [
+      "90041",
+      "90042"
+    ],
+    "verified_at": "2025-01-08T15:00:00Z",
+    "source": "FireLink demo data (replayed Eaton Fire scenario)",
+    "simulated": true
   },
   {
     "id": "shelter-arcadia-park",
@@ -52,6 +81,14 @@
     "capacity": 500,
     "has_pet_area": true,
     "accessible": true,
-    "open": false
+    "open": false,
+    "serves_zips": [
+      "91001",
+      "91006",
+      "91007"
+    ],
+    "verified_at": "2025-01-08T12:00:00Z",
+    "source": "FireLink demo data (replayed Eaton Fire scenario)",
+    "simulated": true
   }
 ]

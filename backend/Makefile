@@ -148,7 +148,7 @@ test:
 
 unit: check-venv
 	$(VENV)/bin/pip show pytest >/dev/null 2>&1 || $(VENV)/bin/pip install -r requirements-dev.txt
-	$(PY) -m pytest test/test_llm.py test/test_sms_command_router.py -v
+	$(PY) -m pytest test/test_llm.py test/test_sms_command_router.py test/test_shelter_service.py -v
 
 check-npm:
 	@test -n "$(NPM_BIN)" || { echo "npm not found on PATH. Run 'nvm use' (or otherwise ensure npm is on PATH) before using frontend-* targets, or override: make frontend-dev NPM_BIN=/path/to/npm"; exit 1; }
